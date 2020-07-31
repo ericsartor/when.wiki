@@ -39,6 +39,8 @@ When('a s d (1s)').IsInput().Execute((context) => console.log('asd'));
 - [event context](#event-context)
 - [registered commands](#registered-commands)
 - [shortcut controllers](#shortcut-controllers)
+- [sequences](#sequences)
+- [qualifiers](#qualifiers)
 - [modes](#modes)
 - [groups](#groups)
 - [focus](#focus)
@@ -99,6 +101,29 @@ shortcut.destroy();
 ```
 
 These are the primitive ways you can control how and when your shortcut can be triggered programmatically.
+
+## Sequences
+
+Instead of specifying a shortcut as a single key (with optional modifier key), you can specify a sequence of keys in multiple ways.
+
+```javascript
+// these create the exact same shortcut
+When('1').IsPressed().Then('2').IsPressed().Then('3').IsPressed().Within(1).Seconds().Execute(console.log);
+When('1 2 3 (1s)').IsInput().Execute(console.log);
+```
+
+## Qualifiers
+
+Qualifiers give you access to some of the features native DOM events provide in a more readable way.
+
+```javascript
+When('ctrl+s')
+  .IsPressed()
+  .Execute('save')
+  .PreventDefault() // prevents default browser behaviour, in this case, opening a Save prompt
+  .Once()           // the shortcut is destroyed after the first time it triggers
+  .InInput();       // allows the shortcut to trigger while the document.activeElement is an input element (input/textarea/select)
+```
 
 ## Modes
 
