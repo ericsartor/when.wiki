@@ -1,5 +1,3 @@
-# Overview
-
 *When* is a chainable library for creating simple or intricate keyboard shortcuts in your web apps.
 
 A basic example might look something like this:
