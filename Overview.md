@@ -33,6 +33,8 @@ You can also specify key sequences like this (as long as you only plan on using 
 When('a s d (1s)').IsInput().Execute((context) => console.log('asd'));
 ```
 
+## Features
+
 *When* supports many features all aimed at making managing your keyboard shortcuts easier, such as:
 
 - [events](#events)
