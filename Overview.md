@@ -197,13 +197,20 @@ When.focusChanges((newFocusEl, prevFocusEl) => {
 
 ## Self Documentation
 
-*When* is capable of generating documentation for all the keyboard shortcuts you've set up over the lifetime of your app.  You can style and format this documentation however you like.
+*When* is capable of generating documentation for all the keyboard shortcuts you've registered up the to point that you call `When.documentation()`.  It returns an array of `{ combination: string, command: string, mode: string }` representing each shortcut.
+
+***NOTE***: This is primarily meant to be used a developer tool.  Because only the shortcuts registered so far get documented, this will not necessarily document *all* of the shortcuts your app registers in its lifetime.  Only display this information to your users if you are certain all shortcuts have been registered for the lifetime of the app.  The shortcuts output by `When.documentation()` are deduplicated from the shortcuts created over the lifetime of the app so far, and are unique based on `mode`, `combination` and `focusTarget`.
 
 ```javascript
-const docs = document.getElementById('docs-body');
-When.documentation().forEach((shortcut) => {
-  const docLine = document.createElement('tr');
-  docLine.innerHTML = `<td>${shortcut.combination}</td><td>${shortcut.command}</td>`;
-  docs.appendChild(docLine);
-});
+console.log(When.documentation());
+
+/*
+  [
+    {
+      combination: '↓a',
+      command: 'some_command',
+      mode: '',
+    }
+  ]
+*/
 ```
