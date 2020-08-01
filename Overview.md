@@ -48,7 +48,7 @@ When('a s d (1s)').IsInput().Execute((context) => console.log('asd'));
 - [focus](#focus)
 - [self-documentation](#self-documentation)
 
-## Events
+### Events
 
 *When* is triggered by `keyup` and `keydown` events bound to the window key, but exposes three event types for consumption through it's API: **pressed**, **released** and **held**.  These can be combined in any way you desire!
 
@@ -63,7 +63,7 @@ When('a').IsReleased().Execute(console.log);
 When('a').IsHeldFor(1).Seconds().Execute(console.log);
 ```
 
-## Event Context
+### Event Context
 
 Event handlers and [registered commands](#registered-commands) receive an **event context** object as their only argument, which contains some useful properties:
 
@@ -77,7 +77,7 @@ When('some_command').IsExecuted().Run((context) => {
 });
 ```
 
-## Registered Commands
+### Registered Commands
 
 **Commands** are *When's* way of allowing you to separate your business logic from your shortcut logic, and aids in the [self-documentation](#self-documentation) process.
 
@@ -89,7 +89,7 @@ When('some_command').IsExecuted().Run((context) => {
 When('a').IsPressed().Execute('some_command');
 ```
 
-## Shortcut Controllers
+### Shortcut Controllers
 
 When you create a shortcut, it returns a **controller** with a few methods attached to it:
 
@@ -104,7 +104,7 @@ shortcut.destroy();
 
 These are the primitive ways you can control how and when your shortcut can be triggered programmatically.
 
-## Sequences
+### Sequences
 
 Instead of specifying a shortcut as a single key (with optional modifier key), you can specify a sequence of keys in multiple ways.
 
@@ -114,7 +114,7 @@ When('1').IsPressed().Then('2').IsPressed().Then('3').IsPressed().Within(1).Seco
 When('1 2 3 (1s)').IsInput().Execute(console.log);
 ```
 
-## Qualifiers
+### Qualifiers
 
 Qualifiers give you access to some of the features native DOM events provide in a more readable way.
 
@@ -127,7 +127,7 @@ When('ctrl+s')
   .InInput();       // allows the shortcut to trigger while the document.activeElement is an input element (input/textarea/select)
 ```
 
-## Modes
+### Modes
 
 **Modes** are a way of only allowing a certain subset of shortcuts to be active at any given time.  Shortcuts that have not been assigned a **mode** will always be active by default.
 
@@ -141,7 +141,7 @@ When().ModeIs('mode1').Then('b').IsPressed().Execute(console.log);
 When.setMode('mode1');
 ```
 
-## Groups
+### Groups
 
 **Groups** are another way of controlling multiple shortcuts at a time by creating a single controller for them.  They have all the same controller methods that a shortcut controller would have.
 
@@ -163,7 +163,7 @@ group1.trigger();
 group1.destroy();
 ```
 
-## Focus
+### Focus
 
 *When* includes a **focus** system, similar to the concept of focus found in operating systems. It allows you to limit shortcuts to only trigger when a certain element (or child) has been clicked on.
 ```xml
@@ -197,7 +197,7 @@ When.focusChanges((newFocusEl, prevFocusEl) => {
 });
 ```
 
-## Self Documentation
+### Self Documentation
 
 *When* is capable of generating documentation for all the keyboard shortcuts you've registered up the to point that you call `When.documentation()`.  It returns an array of `{ combination: string, command: string, mode: string }` representing each shortcut.
 
