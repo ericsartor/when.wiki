@@ -7,7 +7,7 @@ When('copy').IsExecuted().Run((context) => {
   // your logic here...
 });
 
-When('ctrl+c').IsPressed().Execute('copy').PreventDefault();
+When('ctrl+c').IsPressed().Execute('copy');
 ```
 
 whereas a more advanced example would look something like this:
