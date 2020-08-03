@@ -122,9 +122,9 @@ Qualifiers give you access to some of the features native DOM events provide in 
 When('ctrl+s')
   .IsPressed()
   .Execute('save')
-  .PreventDefault() // prevents default browser behaviour, in this case, opening a Save prompt
-  .Once()           // the shortcut is destroyed after the first time it triggers
-  .InInput();       // allows the shortcut to trigger while the document.activeElement is an input element (input/textarea/select)
+  .AllowDefault()  // event.preventDefault() is called by default, so this qualifier allows default browser behaviour, in this case, opening a Save prompt
+  .Once()          // the shortcut is destroyed after the first time it triggers
+  .InInput();      // allows the shortcut to trigger while the document.activeElement is an input element (input/textarea/select)
 ```
 
 ### Modes
